@@ -1,0 +1,19 @@
+# Build outputs (rebuilt by `make build`, published by CI)
+/fonts/
+/releases/
+/build/
+/_site/
+
+# Environments
+.venv/
+__pycache__/
+*.pyc
+.direnv/
+result
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*Autosaved*
+*.idlk
+/out/
