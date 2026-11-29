@@ -1,0 +1,848 @@
+{
+  "reference": "Display grade −35: 70% of the completed negative-grade endpoint",
+  "description": "Expected 72 pt default of release 1.4.12: lighter Display masters plus 70% of the completed Grade -50 endpoint. Weight coordinates refer to the drawn source axis before public weight remapping.",
+  "fonts": {
+    "Kerberos-Italic[GRAD,YTLC,opsz,wght].ttf": {
+      "source_sha256": "c240861725b33dee3257ca8d8111838e26a0c5e5159c62eaa6776c0eb79104dc",
+      "samples": [
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 132104.9583333332,
+          "bounds": [
+            39,
+            -13,
+            996.2337662337662,
+            707
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 67418.62499999999,
+          "bounds": [
+            150,
+            -3,
+            637,
+            704
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 49243.91666666669,
+          "bounds": [
+            40,
+            -13,
+            629,
+            854
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 52443.25,
+          "bounds": [
+            36,
+            -9,
+            509,
+            519
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 132104.9583333332,
+          "bounds": [
+            39,
+            -13,
+            996.2337662337662,
+            707
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 67418.62499999999,
+          "bounds": [
+            150,
+            -3,
+            637,
+            704
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 49243.91666666669,
+          "bounds": [
+            40,
+            -13,
+            629,
+            854
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 55417.24999999996,
+          "bounds": [
+            36,
+            -9,
+            521,
+            565
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 158825.96419270834,
+          "bounds": [
+            34.625,
+            -13,
+            997.1286231884058,
+            708.25
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 86023.77799479166,
+          "bounds": [
+            149.375,
+            -3,
+            652,
+            704.625
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 61961.64127604165,
+          "bounds": [
+            35.625,
+            -13,
+            634,
+            857.125
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 60923.29882812499,
+          "bounds": [
+            32.25,
+            -9,
+            515.875,
+            520.25
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 158825.96419270834,
+          "bounds": [
+            34.625,
+            -13,
+            997.1286231884058,
+            708.25
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 86023.77799479166,
+          "bounds": [
+            149.375,
+            -3,
+            652,
+            704.625
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 61961.64127604165,
+          "bounds": [
+            35.625,
+            -13,
+            634,
+            857.125
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 64703.35351562499,
+          "bounds": [
+            32.25,
+            -9,
+            527.875,
+            566.25
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 184416.70833333346,
+          "bounds": [
+            30,
+            -13,
+            997.9350649350649,
+            709
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 104651.20833333333,
+          "bounds": [
+            149,
+            -3,
+            667,
+            705
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 74961.62500000006,
+          "bounds": [
+            31,
+            -13,
+            639,
+            860
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 69273.16666666656,
+          "bounds": [
+            28,
+            -9,
+            523,
+            521
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 184416.70833333346,
+          "bounds": [
+            30,
+            -13,
+            997.9350649350649,
+            709
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 104651.20833333333,
+          "bounds": [
+            149,
+            -3,
+            667,
+            705
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 74961.62500000006,
+          "bounds": [
+            31,
+            -13,
+            639,
+            860
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 73902.16666666656,
+          "bounds": [
+            28,
+            -9,
+            535,
+            567
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 303530.2083333335,
+          "bounds": [
+            14,
+            -13,
+            1010.9066666666666,
+            714
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 168702.625,
+          "bounds": [
+            147,
+            -3,
+            727,
+            708
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 129835.25000000001,
+          "bounds": [
+            15,
+            -12,
+            657,
+            872
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 108481.41666666667,
+          "bounds": [
+            10,
+            -9,
+            552,
+            524
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 303530.2083333335,
+          "bounds": [
+            14,
+            -13,
+            1010.9066666666666,
+            714
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 168702.625,
+          "bounds": [
+            147,
+            -3,
+            727,
+            708
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 129835.25000000001,
+          "bounds": [
+            15,
+            -12,
+            657,
+            872
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 118715.33333333336,
+          "bounds": [
+            10,
+            -9,
+            564,
+            571
+          ]
+        }
+      ]
+    },
+    "Kerberos[GRAD,YTLC,opsz,wght].ttf": {
+      "source_sha256": "396af81aceb221aeeb8d363caa0c6aa81d2eb067415668e06c6ab1903d79f0a1",
+      "samples": [
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 123808.20833333343,
+          "bounds": [
+            68,
+            -14,
+            931.0285714285715,
+            705
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 68437.41666666666,
+          "bounds": [
+            12,
+            -3,
+            508,
+            703
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 52023.29166666662,
+          "bounds": [
+            68,
+            -13,
+            456,
+            851
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 300,
+          "YTLC": 500,
+          "ink_area": 44974.291666666664,
+          "bounds": [
+            35,
+            -10,
+            377,
+            519
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 123808.20833333343,
+          "bounds": [
+            68,
+            -14,
+            931.0285714285715,
+            705
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 68437.41666666666,
+          "bounds": [
+            12,
+            -3,
+            508,
+            703
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 52023.29166666662,
+          "bounds": [
+            68,
+            -13,
+            456,
+            851
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 300,
+          "YTLC": 550,
+          "ink_area": 47363.791666666635,
+          "bounds": [
+            35,
+            -10,
+            377,
+            565
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 162110.08984374994,
+          "bounds": [
+            61.125,
+            -13,
+            937.2785714285715,
+            706.25
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 92295.896484375,
+          "bounds": [
+            10.5,
+            -3,
+            524.25,
+            704.25
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 69716.791015625,
+          "bounds": [
+            61.125,
+            -13,
+            466,
+            849.75
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 350,
+          "YTLC": 500,
+          "ink_area": 54906.820963541635,
+          "bounds": [
+            31.875,
+            -9.375,
+            385.125,
+            519.625
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 162110.08984374994,
+          "bounds": [
+            61.125,
+            -13,
+            937.2785714285715,
+            706.25
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 92295.896484375,
+          "bounds": [
+            10.5,
+            -3,
+            524.25,
+            704.25
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 69716.791015625,
+          "bounds": [
+            61.125,
+            -13,
+            466,
+            849.75
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 350,
+          "YTLC": 550,
+          "ink_area": 58128.01367187499,
+          "bounds": [
+            31.875,
+            -9.375,
+            385.125,
+            565.625
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 199948.91666666674,
+          "bounds": [
+            54,
+            -13,
+            943.0285714285715,
+            708
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 116397.70833333331,
+          "bounds": [
+            8,
+            -3,
+            541.0,
+            705
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 86691.70833333336,
+          "bounds": [
+            54,
+            -13,
+            476,
+            849
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 400,
+          "YTLC": 500,
+          "ink_area": 64528.12499999996,
+          "bounds": [
+            29,
+            -9,
+            393,
+            520
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 199948.91666666674,
+          "bounds": [
+            54,
+            -13,
+            943.0285714285715,
+            708
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 116397.70833333331,
+          "bounds": [
+            8,
+            -3,
+            541.0,
+            705
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 86691.70833333336,
+          "bounds": [
+            54,
+            -13,
+            476,
+            849
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 400,
+          "YTLC": 550,
+          "ink_area": 68497.62499999997,
+          "bounds": [
+            29,
+            -9,
+            393,
+            566
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 364693.50000000006,
+          "bounds": [
+            27,
+            -13,
+            967,
+            714
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 214849.04166666672,
+          "bounds": [
+            2.75,
+            -2,
+            615,
+            708
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 164146.0,
+          "bounds": [
+            26,
+            -12,
+            515,
+            871
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 700,
+          "YTLC": 500,
+          "ink_area": 113665.70833333333,
+          "bounds": [
+            17,
+            -8,
+            433,
+            523
+          ]
+        },
+        {
+          "label": "Ю",
+          "glyph": "uni042E",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 364693.50000000006,
+          "bounds": [
+            27,
+            -13,
+            967,
+            714
+          ]
+        },
+        {
+          "label": "Ч",
+          "glyph": "uni0427",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 214849.04166666672,
+          "bounds": [
+            2.75,
+            -2,
+            615,
+            708
+          ]
+        },
+        {
+          "label": "Ґ",
+          "glyph": "uni0490",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 164146.0,
+          "bounds": [
+            26,
+            -12,
+            515,
+            871
+          ]
+        },
+        {
+          "label": "small-cap f",
+          "glyph": "f.sc",
+          "wght": 700,
+          "YTLC": 550,
+          "ink_area": 124475.08333333334,
+          "bounds": [
+            17,
+            -8,
+            433,
+            570
+          ]
+        }
+      ]
+    }
+  }
+}
