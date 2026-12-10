@@ -215,8 +215,12 @@ input[type="range"]:focus-visible::-moz-range-thumb { background: var(--paper); 
   padding: .16em 0 .22em; border-bottom: var(--hair);
   font-size: clamp(2.25rem, 5.4vw, 5.5rem); line-height: 1.25;
 }
-/* Long edits are cut off at the side; descenders are never cut off below. */
-.styles span { min-width: 0; overflow-x: clip; white-space: nowrap; }
+/* Extend the clip into the left gutter while keeping the text and right edge aligned. */
+.styles li > span {
+  min-width: 0;
+  margin-left: calc(-1 * var(--pad)); padding-left: var(--pad);
+  overflow-x: clip; white-space: nowrap;
+}
 .styles .it { font-style: italic; }
 .w300 { font-weight: 300; }
 .w400 { font-weight: 400; }
