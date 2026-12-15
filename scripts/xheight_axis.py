@@ -1156,8 +1156,10 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         for m in font.masters:
             kdict = font.kerning[m.id]
             first_x = min(c.transform[4] for c in font.glyphs["quotedblright"].layers[m.id].components)
-            for char in CHECKED_LEFT:
-                left = room.cmap[char]
+            for char in CHECKED_LEFT + SCOPED:
+                left = room.cmap.get(char)
+                if left is None:
+                    continue
                 minimum = math.ceil(eff(kdict, left, "quoteright") - first_x)
                 if eff(kdict, left, "quotedblright") < minimum:
                     kdict.setdefault(left, {})["quotedblright"] = minimum
@@ -1201,6 +1203,10 @@ KERN_FLOOR = 20        # ... and never closer than this, whatever the drawn pair
 KERN_STEP = 4          # scanline spacing of the clearance measure, font units
 CHECKED_LEFT = "abcdefghijklmnopqrstuvwxyzß" "ABCDEFGHIJKLMNOPQRSTUVWXYZ" ".,;:‘’“”‚„'\"()?!-…·•*°"
 CHECKED_RIGHT = CHECKED_LEFT + "".join(chr(u) for u in range(0xE0, 0x180) if chr(u).islower() and u != 0x17F)
+# Letters checked against the same neighbours, but opened only by explicit glyph pairs of their
+# own: they share kerning classes with a checked letter (ǥ with g), and their needs must not
+# move the class values the checked letters use.
+SCOPED = "ǥ"
 JOINING = (".l", ".t", ".f")      # f forms that reach into the next letter on purpose
 
 
@@ -1348,8 +1354,36 @@ class PairRoom:
                 if moved is None or moved.get(L) or moved.get(R):
                     yield L, R
 
+    def scoped_pairs(self, moved: dict | None = None):
+        """pairs of a SCOPED letter with every checked neighbour (and itself), either side"""
+        lefts = [self.cmap.get(c) for c in CHECKED_LEFT + SCOPED]
+        rights = [self.cmap.get(c) for c in CHECKED_RIGHT + SCOPED]
+        seen = set()
+        for s in SCOPED:
+            S = self.cmap.get(s)
+            if S is None:
+                continue
+            candidates = [(S, R) for R in rights if R is not None]
+            candidates += [(L, S) for L in lefts if L is not None
+                           and not (L.startswith("f") and L.endswith(JOINING)) and L != "Q"]
+            for L, R in candidates:
+                if (L, R) in seen:
+                    continue
+                seen.add((L, R))
+                if moved is None or moved.get(L) or moved.get(R):
+                    yield L, R
+
     def ensure_floor(self, shapes: Shapes, kern: dict, floor: float):
-        """Ensure every non-joining pair in CHECKED_LEFT x CHECKED_RIGHT has gap >= floor in `kern`."""
+        """Ensure every non-joining pair in CHECKED_LEFT x CHECKED_RIGHT has gap >= floor in `kern`;
+        pairs of the SCOPED letters by explicit glyph pairs only, after the class solver."""
+        self._ensure_floor_checked(shapes, kern, floor)
+        for L, R in self.scoped_pairs(None):
+            k = self.lookup(kern, L, R)[0]
+            g = shapes.gap(L, R, k, 0.0)
+            if g < floor:
+                kern.setdefault(L, {})[R] = k + math.ceil(floor - g)
+
+    def _ensure_floor_checked(self, shapes: Shapes, kern: dict, floor: float):
         crowded = {}
         for L, R in self.pairs(None):
             k, key = self.lookup(kern, L, R)
@@ -1434,6 +1468,18 @@ class PairRoom:
                 most = max(n for (L, R2), n in pairs.items() if R2 == R)
                 if most > base + 1 and R != b:
                     kern_out.setdefault(a, {})[R] = value + math.ceil(most)
+                    stats["exceptions"] += 1
+        # SCOPED letters: their own glyph pairs, never the shared classes
+        for L, R in self.scoped_pairs(moved):
+            n = 0.0
+            for shapes, kern, share in geometries:
+                k = self.lookup(kern, L, R)[0]
+                target = max(KERN_FLOOR, min(KERN_ROOM, shapes.gap(L, R, k, 0.0)))
+                n = max(n, target - shapes.gap(L, R, k, share))
+            if n > 0.5:
+                want = self.lookup(kern_ref, L, R)[0] + math.ceil(n)
+                if want > self.lookup(kern_out, L, R)[0]:
+                    kern_out.setdefault(L, {})[R] = want
                     stats["exceptions"] += 1
 
 

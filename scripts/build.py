@@ -124,13 +124,18 @@ def finish(font: TTFont, style: Style) -> None:
     buildStatTable(font, stat_axes(style))
     font["OS/2"].usWeightClass = 400
     font["head"].fontRevision = float(VERSION)
-    for name in ("f_f", "f_f_i", "f_f_l", "fl", "f_b", "f_h", "f_k", "f_t",
-                 "f_f_b", "f_f_h", "f_f_k", "f_f_t", "t_t", "fi", "f_j", "f_f_j"):
+    # Joined ligatures and barred letters keep overlapping strokes so they
+    # can interpolate without cutting the contours at their intersections.
+    overlapping = ("f_f", "f_f_i", "f_f_l", "fl", "f_b", "f_h", "f_k", "f_t",
+                   "f_f_b", "f_f_h", "f_f_k", "f_f_t", "t_t", "fi", "f_j", "f_f_j",
+                   "uni01E4", "uni01E5", "uni0472", "uni0473", "uni04E8", "uni04E9")
+    if style is Style.ROMAN:
+        overlapping += ("Eth", "Dcroat")
+    for name in overlapping:
         if name not in font["glyf"]:
             continue
         glyph = font["glyf"][name]
         if glyph.numberOfContours > 0:
-            # Overlap flag: the joined ligature contours overlap on purpose.
             glyph.flags[0] |= 0x40
     font["gasp"] = newTable("gasp")
     font["gasp"].gaspRange = {65535: 15}

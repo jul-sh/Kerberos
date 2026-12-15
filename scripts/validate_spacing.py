@@ -39,6 +39,8 @@ LOCATIONS = ([{"wght": w, "opsz": 12} for w in (300, 400, 500, 600, 700)]
 FLOOR = {"text": 15, "display": 10}   # font units; kerning targets 20+, interpolation may dip a little
 REGRESSION_PROBES = {
     "roman": (
+        ({"wght": 700, "opsz": 72, "GRAD": -50}, ("ǥǥ", "ǥj")),
+        ({"wght": 400, "opsz": 6, "GRAD": -50, "YTLC": 550}, ("ǥ“",)),
         ({"wght": 300, "opsz": 7, "YTLC": 525}, ("Tv", "Ty", "Tý")),
         ({"wght": 350, "opsz": 6, "YTLC": 525}, ("Tv", "Ty", "Tÿ", "Tŷ")),
         ({"wght": 700, "opsz": 8}, ("Wă", "Wĕ")),
@@ -49,6 +51,9 @@ REGRESSION_PROBES = {
         ({"wght": 300, "opsz": 72}, ("ζΥ", "Υΐ", "ҚJe", "ДJe", "74", "47", "£7", "€4", "f¹", "f²")),
     ),
     "italic": (
+        ({"wght": 700, "opsz": 72, "GRAD": 100, "YTLC": 550}, ("ǥ,", "ǥ‚")),
+        ({"wght": 400, "opsz": 9, "GRAD": -50}, ("ǥ”",)),
+        ({"wght": 300, "opsz": 6, "GRAD": -50}, ("ǥǥ",)),
         ({"wght": 350, "opsz": 30}, ("F’", "F”")),
         ({"wght": 400, "opsz": 40}, ("T’", "T”")),
         ({"wght": 300, "opsz": 22}, ("S’", "S”")),
@@ -155,7 +160,7 @@ def scan(style: str, path: Path) -> tuple[list, int]:
     cases = [(loc, full_pairs) for loc in LOCATIONS] + list(REGRESSION_PROBES[style])
     failures, checked = [], 0
     for loc, pairs in cases:
-        inst = instantiateVariableFont(TTFont(path), {**loc, "GRAD": 0})
+        inst = instantiateVariableFont(TTFont(path), {"GRAD": 0, **loc})
         floor = FLOOR["display" if loc["opsz"] >= 72 else "text"]
         buf = BytesIO(); inst.save(buf)
         font = hb.Font(hb.Face(buf.getvalue()))
