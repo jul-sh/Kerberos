@@ -13,7 +13,8 @@
             "-50": 1220068.2083333337,
             "0": 1340709.166666667,
             "100": 1411466.2499999998
-          }
+          },
+          "neutral_ink": 1340865.8803
         },
         {
           "wght": 300,
@@ -23,7 +24,8 @@
             "-50": 1252023.5416666665,
             "0": 1374455.875,
             "100": 1446593.3333333333
-          }
+          },
+          "neutral_ink": 1374865.8084
         },
         {
           "wght": 300,
@@ -33,7 +35,8 @@
             "-50": 1051400.8750000002,
             "0": 1135383.5,
             "100": 1235912.5416666667
-          }
+          },
+          "neutral_ink": 1136123.6904
         },
         {
           "wght": 300,
@@ -43,7 +46,8 @@
             "-50": 1111155.6250000002,
             "0": 1197382.6666666667,
             "100": 1302127.125
-          }
+          },
+          "neutral_ink": 1198534.5911
         },
         {
           "wght": 300,
@@ -55,7 +59,7 @@
             "100": 1200317.7748589807
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1085060.79
+          "neutral_ink": 1084954.2597
         },
         {
           "wght": 300,
@@ -67,7 +71,7 @@
             "100": 1264949.0913322258
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1145555.54
+          "neutral_ink": 1146055.2712
         },
         {
           "wght": 300,
@@ -79,7 +83,7 @@
             "100": 1114280.9166666665
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 968213.48
+          "neutral_ink": 968644.6267
         },
         {
           "wght": 300,
@@ -91,7 +95,7 @@
             "100": 1175718.6249999998
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1024478.96
+          "neutral_ink": 1025391.2508
         },
         {
           "wght": 400,
@@ -101,7 +105,8 @@
             "-50": 1545524.7083333333,
             "0": 1703314.3333333335,
             "100": 1788294.75
-          }
+          },
+          "neutral_ink": 1704092.9975
         },
         {
           "wght": 400,
@@ -111,7 +116,8 @@
             "-50": 1587352.083333333,
             "0": 1747575.791666667,
             "100": 1834278.4166666667
-          }
+          },
+          "neutral_ink": 1748719.2867
         },
         {
           "wght": 400,
@@ -121,7 +127,8 @@
             "-50": 1327394.958333333,
             "0": 1406293.6666666663,
             "100": 1561589.3333333333
-          }
+          },
+          "neutral_ink": 1407237.8628
         },
         {
           "wght": 400,
@@ -131,7 +138,8 @@
             "-50": 1406033.1250000002,
             "0": 1486669.2499999998,
             "100": 1648585.8333333335
-          }
+          },
+          "neutral_ink": 1487913.6185
         },
         {
           "wght": 400,
@@ -143,7 +151,7 @@
             "100": 1512191.1578119711
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1353004.7
+          "neutral_ink": 1352768.1361
         },
         {
           "wght": 400,
@@ -155,7 +163,7 @@
             "100": 1596769.7449101403
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1431584.83
+          "neutral_ink": 1432018.7872
         },
         {
           "wght": 400,
@@ -167,7 +175,7 @@
             "100": 1395221.4583333333
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1238777.87
+          "neutral_ink": 1238670.9354
         },
         {
           "wght": 400,
@@ -179,7 +187,7 @@
             "100": 1475107.9166666667
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1313729.14
+          "neutral_ink": 1314043.371
         },
         {
           "wght": 500,
@@ -189,7 +197,8 @@
             "-50": 1821878.8529603097,
             "0": 2000126.4994472803,
             "100": 2092047.222650814
-          }
+          },
+          "neutral_ink": 2005019.7354
         },
         {
           "wght": 500,
@@ -199,7 +208,8 @@
             "-50": 1872915.1733632947,
             "0": 2053526.0650140932,
             "100": 2146932.9695972144
-          }
+          },
+          "neutral_ink": 2059078.8851
         },
         {
           "wght": 500,
@@ -209,7 +219,8 @@
             "-50": 1572866.004724031,
             "0": 1656642.894861047,
             "100": 1833846.2832017373
-          }
+          },
+          "neutral_ink": 1660399.7221
         },
         {
           "wght": 500,
@@ -219,7 +230,8 @@
             "-50": 1669937.9163674593,
             "0": 1755485.29992487,
             "100": 1938674.961599751
-          }
+          },
+          "neutral_ink": 1760246.7866
         },
         {
           "wght": 500,
@@ -231,7 +243,7 @@
             "100": 1777222.020935811
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1592793.86
+          "neutral_ink": 1596592.0198
         },
         {
           "wght": 500,
@@ -243,7 +255,7 @@
             "100": 1879133.0856171395
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1689294.39
+          "neutral_ink": 1694158.7257
         },
         {
           "wght": 500,
@@ -255,7 +267,7 @@
             "100": 1645466.426074355
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1450571.77
+          "neutral_ink": 1453895.9808
         },
         {
           "wght": 500,
@@ -267,7 +279,7 @@
             "100": 1741497.9827990907
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1541670.33
+          "neutral_ink": 1545816.9497
         },
         {
           "wght": 600,
@@ -277,7 +289,8 @@
             "-50": 2017041.4269837043,
             "0": 2205801.40549605,
             "100": 2301345.3311162535
-          }
+          },
+          "neutral_ink": 2213895.1947
         },
         {
           "wght": 600,
@@ -287,7 +300,8 @@
             "-50": 2074891.6623490932,
             "0": 2265829.899007996,
             "100": 2362565.5077445973
-          }
+          },
+          "neutral_ink": 2274882.3931
         },
         {
           "wght": 600,
@@ -297,7 +311,8 @@
             "-50": 1747580.0846132399,
             "0": 1837820.7930314937,
             "100": 2022970.9041224914
-          }
+          },
+          "neutral_ink": 1844963.8299
         },
         {
           "wght": 600,
@@ -307,7 +322,8 @@
             "-50": 1858252.5305714062,
             "0": 1950539.4216127798,
             "100": 2140473.902492542
-          }
+          },
+          "neutral_ink": 1959114.0644
         },
         {
           "wght": 600,
@@ -319,7 +335,7 @@
             "100": 1962682.3844236098
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1769026.13
+          "neutral_ink": 1776140.3456
         },
         {
           "wght": 600,
@@ -331,7 +347,7 @@
             "100": 2077026.7747671786
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1879178.71
+          "neutral_ink": 1887705.0668
         },
         {
           "wght": 600,
@@ -343,7 +359,7 @@
             "100": 1823843.5733438926
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1613521.29
+          "neutral_ink": 1619514.5495
         },
         {
           "wght": 600,
@@ -355,7 +371,7 @@
             "100": 1931701.8310385356
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1717234.98
+          "neutral_ink": 1724363.2578
         },
         {
           "wght": 700,
@@ -365,7 +381,8 @@
             "-50": 2379865.833333333,
             "0": 2585479.1250000005,
             "100": 2686438.5416666665
-          }
+          },
+          "neutral_ink": 2598383.9818
         },
         {
           "wght": 700,
@@ -375,7 +392,8 @@
             "-50": 2450276.375,
             "0": 2657740.0416666665,
             "100": 2759354.958333333
-          }
+          },
+          "neutral_ink": 2672179.0297
         },
         {
           "wght": 700,
@@ -385,7 +403,8 @@
             "-50": 2072318.833333333,
             "0": 2173969.5416666665,
             "100": 2371018.0416666665
-          }
+          },
+          "neutral_ink": 2186606.13
         },
         {
           "wght": 700,
@@ -395,7 +414,8 @@
             "-50": 2208358.125,
             "0": 2312562.333333333,
             "100": 2512174.375
-          }
+          },
+          "neutral_ink": 2327436.4573
         },
         {
           "wght": 700,
@@ -407,7 +427,7 @@
             "100": 2304004.739135458
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 2095602.7
+          "neutral_ink": 2108098.2463
         },
         {
           "wght": 700,
@@ -419,7 +439,7 @@
             "100": 2441554.0681291115
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 2231197.83
+          "neutral_ink": 2245751.9809
         },
         {
           "wght": 700,
@@ -431,7 +451,7 @@
             "100": 2151923.3749999995
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1915249.17
+          "neutral_ink": 1925540.4298
         },
         {
           "wght": 700,
@@ -443,7 +463,7 @@
             "100": 2281843.7916666665
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 2042461.44
+          "neutral_ink": 2054474.8293
         }
       ]
     },
@@ -458,7 +478,8 @@
             "-50": 1043312.0809,
             "0": 1229696.4633,
             "100": 1306130.1239
-          }
+          },
+          "neutral_ink": 1226927.1161
         },
         {
           "wght": 300,
@@ -468,7 +489,8 @@
             "-50": 1070526.7603,
             "0": 1262447.7133,
             "100": 1341022.5786
-          }
+          },
+          "neutral_ink": 1258990.3984
         },
         {
           "wght": 300,
@@ -478,7 +500,8 @@
             "-50": 898360.3445,
             "0": 1035846.0861,
             "100": 1147410.2371
-          }
+          },
+          "neutral_ink": 1036131.9287
         },
         {
           "wght": 300,
@@ -488,7 +511,8 @@
             "-50": 948006.4745,
             "0": 1094275.2111,
             "100": 1212278.8138
-          }
+          },
+          "neutral_ink": 1092230.076
         },
         {
           "wght": 300,
@@ -500,7 +524,7 @@
             "100": 1115131.1354
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 983720.04
+          "neutral_ink": 983734.1883
         },
         {
           "wght": 300,
@@ -512,7 +536,7 @@
             "100": 1177940.5757
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1039124.38
+          "neutral_ink": 1036672.4454
         },
         {
           "wght": 300,
@@ -524,7 +548,7 @@
             "100": 1039173.1043
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 860797.19
+          "neutral_ink": 860154.2815
         },
         {
           "wght": 300,
@@ -536,7 +560,7 @@
             "100": 1098596.6801
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 908866.92
+          "neutral_ink": 905597.2052
         },
         {
           "wght": 400,
@@ -546,7 +570,8 @@
             "-50": 1374865.327,
             "0": 1595575.1865,
             "100": 1675535.943
-          }
+          },
+          "neutral_ink": 1593822.1436
         },
         {
           "wght": 400,
@@ -556,7 +581,8 @@
             "-50": 1412643.5388,
             "0": 1639343.8531,
             "100": 1721472.5829
-          }
+          },
+          "neutral_ink": 1637133.0499
         },
         {
           "wght": 400,
@@ -566,7 +592,8 @@
             "-50": 1181559.345,
             "0": 1317115.5671,
             "100": 1464841.0462
-          }
+          },
+          "neutral_ink": 1318256.9377
         },
         {
           "wght": 400,
@@ -576,7 +603,8 @@
             "-50": 1251000.9779,
             "0": 1394426.1088,
             "100": 1550547.5593
-          }
+          },
+          "neutral_ink": 1394332.0072
         },
         {
           "wght": 400,
@@ -588,7 +616,7 @@
             "100": 1421263.6605
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1266001.4
+          "neutral_ink": 1265703.0038
         },
         {
           "wght": 400,
@@ -600,7 +628,7 @@
             "100": 1504636.3108
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1340333.18
+          "neutral_ink": 1339072.3604
         },
         {
           "wght": 400,
@@ -612,7 +640,7 @@
             "100": 1319625.6408
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1156202.72
+          "neutral_ink": 1155577.1498
         },
         {
           "wght": 400,
@@ -624,7 +652,7 @@
             "100": 1396530.3215
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1224093.06
+          "neutral_ink": 1222563.7316
         },
         {
           "wght": 500,
@@ -634,7 +662,8 @@
             "-50": 1648315.9236,
             "0": 1861390.378,
             "100": 1935610.7875
-          }
+          },
+          "neutral_ink": 1860601.1044
         },
         {
           "wght": 500,
@@ -644,7 +673,8 @@
             "-50": 1694468.839,
             "0": 1913279.3338,
             "100": 1989502.4019
-          }
+          },
+          "neutral_ink": 1912131.8742
         },
         {
           "wght": 500,
@@ -654,7 +684,8 @@
             "-50": 1425219.4927,
             "0": 1554417.5387,
             "100": 1695788.7126
-          }
+          },
+          "neutral_ink": 1554893.8468
         },
         {
           "wght": 500,
@@ -664,7 +695,8 @@
             "-50": 1510488.5336,
             "0": 1647187.3903,
             "100": 1796661.7303
-          }
+          },
+          "neutral_ink": 1647580.068
         },
         {
           "wght": 500,
@@ -676,7 +708,7 @@
             "100": 1646253.9988
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1494468.89
+          "neutral_ink": 1494653.7793
         },
         {
           "wght": 500,
@@ -688,7 +720,7 @@
             "100": 1744166.8353
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1583928.27
+          "neutral_ink": 1583539.2507
         },
         {
           "wght": 500,
@@ -700,7 +732,7 @@
             "100": 1532048.3047
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1359760.57
+          "neutral_ink": 1359378.1304
         },
         {
           "wght": 500,
@@ -712,7 +744,7 @@
             "100": 1622839.2464
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1441104.84
+          "neutral_ink": 1439989.2517
         },
         {
           "wght": 600,
@@ -722,7 +754,8 @@
             "-50": 1839520.2319,
             "0": 2038792.4863,
             "100": 2105656.7202
-          }
+          },
+          "neutral_ink": 2037714.9161
         },
         {
           "wght": 600,
@@ -732,7 +765,8 @@
             "-50": 1891188.1559,
             "0": 2095829.7212,
             "100": 2164479.5496
-          }
+          },
+          "neutral_ink": 2094836.0318
         },
         {
           "wght": 600,
@@ -742,7 +776,8 @@
             "-50": 1598842.2856,
             "0": 1721756.5061,
             "100": 1848196.3545
-          }
+          },
+          "neutral_ink": 1721833.7053
         },
         {
           "wght": 600,
@@ -752,7 +787,8 @@
             "-50": 1695407.4532,
             "0": 1825514.823,
             "100": 1959270.5212
-          }
+          },
+          "neutral_ink": 1826059.8435
         },
         {
           "wght": 600,
@@ -764,7 +800,7 @@
             "100": 1795827.3598
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1659087.89
+          "neutral_ink": 1659104.6406
         },
         {
           "wght": 600,
@@ -776,7 +812,7 @@
             "100": 1903618.0569
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1759351.19
+          "neutral_ink": 1759414.3607
         },
         {
           "wght": 600,
@@ -788,7 +824,7 @@
             "100": 1675167.128
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1516148.12
+          "neutral_ink": 1515440.3355
         },
         {
           "wght": 600,
@@ -800,7 +836,7 @@
             "100": 1775459.9574
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1607658.27
+          "neutral_ink": 1607062.3199
         },
         {
           "wght": 700,
@@ -810,7 +846,8 @@
             "-50": 2201565.5642,
             "0": 2378171.2119,
             "100": 2431648.8982
-          }
+          },
+          "neutral_ink": 2376496.4674
         },
         {
           "wght": 700,
@@ -820,7 +857,8 @@
             "-50": 2263430.2328,
             "0": 2444744.5036,
             "100": 2499595.1723
-          }
+          },
+          "neutral_ink": 2443907.7179
         },
         {
           "wght": 700,
@@ -830,7 +868,8 @@
             "-50": 1926705.122,
             "0": 2039996.6062,
             "100": 2138501.4171
-          }
+          },
+          "neutral_ink": 2039479.661
         },
         {
           "wght": 700,
@@ -840,7 +879,8 @@
             "-50": 2044326.746,
             "0": 2164302.1479,
             "100": 2268652.0758
-          }
+          },
+          "neutral_ink": 2165087.0141
         },
         {
           "wght": 700,
@@ -852,7 +892,7 @@
             "100": 2080323.8443
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1971499.72
+          "neutral_ink": 1971212.588
         },
         {
           "wght": 700,
@@ -864,7 +904,7 @@
             "100": 2206561.5844
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 2091941.55
+          "neutral_ink": 2092655.0612
         },
         {
           "wght": 700,
@@ -876,7 +916,7 @@
             "100": 1946701.5369
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1811518.77
+          "neutral_ink": 1810090.773
         },
         {
           "wght": 700,
@@ -888,11 +928,11 @@
             "100": 2064706.4314
           },
           "rebased": "1.4.12 display redesign",
-          "neutral_ink": 1921954.73
+          "neutral_ink": 1921996.0458
         }
       ]
     }
   },
   "reference_commit": "219491b54d68197e07c5429587431ad89ce793c4",
-  "note": "Endpoint inks are from release 1.4.9 (before grade compensation). Samples marked 'rebased' changed Grade 0 colour by design in 1.4.12 (lighter display masters, fine bracketed Grade -50 serifs, optical-size mapping); their inks are scaled to the new Grade 0 colour, keeping the 1.4.9 relative drift. The italic H was redrawn after 1.4.13. Each italic neutral sample includes only the difference in H ink between the 1.4.13 drawing and the revised source at the same location. Its historic relative grade drift is preserved. Above 12 pt, neutral_ink measures the halfway drawing. Grade response uses the historical endpoint ratios."
+  "note": "Endpoint inks are from release 1.4.9 (before grade compensation). Samples marked 'rebased' changed Grade 0 colour by design in 1.4.12 (lighter display masters, fine bracketed Grade -50 serifs, optical-size mapping); their inks are scaled to the new Grade 0 colour, keeping the 1.4.9 relative drift. The italic H was redrawn after 1.4.13. Each italic neutral sample includes only the difference in H ink between the 1.4.13 drawing and the revised source at the same location. Its historic relative grade drift is preserved. Above 12 pt, neutral_ink measures the halfway drawing. Grade response uses the historical endpoint ratios. Kerberos 1.6 outline cleanup (Google Fonts review follow-up): neutral_ink of every sample is scaled by the ink ratio of the cleaned outlines to the 1.5.0 outlines at the same location and Grade 0, so only grade compensation is tested against history."
 }
