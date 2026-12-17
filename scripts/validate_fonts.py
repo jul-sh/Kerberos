@@ -920,7 +920,8 @@ def _top(glyphset, name: str) -> tuple[float, float]:
 
 
 SMALL_SIZE_RAISE = {6: 0.50, 8: 1 / 3, 10: 1 / 6, 11: 1 / 12,
-                    12: 0.0, 14: 0.0, 16: 0.0, 20: 0.0, 30: 0.0, 72: 0.0}   # share of the tall x-height
+                    12: 0.0, 14: 0.0, 16: 0.0, 20: 0.0, 30: 0.0, 72: 0.0}   # share of the tall x-height (Light/Regular)
+BOLD_SMALL_SIZE_SCALE = 0.5   # 6 pt boost tapers from 0.50 at Regular to 0.25 at Bold
 
 
 def xheight_check(font: TTFont) -> dict:
@@ -973,11 +974,13 @@ def xheight_check(font: TTFont) -> dict:
                                                               "YTLC": y}), g("x"))[1]
         full = top(12, 550) - top(12, 500)
         shares = {}
-        for opsz, want in SMALL_SIZE_RAISE.items():
+        scale = 1.0 + max(0.0, min(1.0, (weight - 400) / 300)) * (BOLD_SMALL_SIZE_SCALE - 1.0)
+        for opsz, base_want in SMALL_SIZE_RAISE.items():
+            want = base_want * scale
             share = (top(opsz, 500) - (top(opsz, 550) - full)) / full
             shares[opsz] = round(share, 2)
             require(abs(share - want) <= 0.06, f"x-height at {opsz} pt, weight {weight}: {share:.2f} of the "
-                                               f"tall x-height at YTLC 500, want {want}")
+                                               f"tall x-height at YTLC 500, want {want:.2f}")
         evidence[f"{weight} small sizes"] = shares
     return evidence
 

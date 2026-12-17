@@ -731,14 +731,24 @@ def balance_display_regular(font):
 # ----------------------------------------------------------------------------------------------
 # small optical sizes: modest compensation below 12 typographic points
 
-OPSZ_RAISE = ((6, 0.50), (12, 0.0), (20, 0.0))   # share of the tall x-height at YTLC 500
-# The extra x-height reaches YTLC 525 at 6 pt and tapers to the drawn design at 12 pt.
-# YTLC 550 stays the tallest at every size; its axis adds the remaining height.
+OPSZ_RAISE = ((6, 0.50), (12, 0.0), (20, 0.0))   # share of the tall x-height at YTLC 500 (Light and Regular)
+# The extra x-height reaches YTLC 525 at 6 pt (Light/Regular) and tapers toward Bold,
+# whose drawn x-height is already taller; 0.25 keeps Bold 6 pt flush with Regular 6 pt
+# instead of stretching above it. YTLC 550 stays the tallest at every size.
+BOLD_OPSZ_RAISE = 0.25
+
+
+def opsz_raise_at(wght: float, opsz: float) -> float:
+    """Share of the tall x-height at YTLC 500 for an optical-size master, tapering toward Bold at 6 pt."""
+    base = dict(OPSZ_RAISE).get(opsz, 0.0)
+    if opsz == 6 and base:
+        return base + max(0.0, min(1.0, (wght - 400) / 300)) * (BOLD_OPSZ_RAISE - base)
+    return base
 LIGHT_GRADE = 0.25   # Light keeps its separate correction at the 12 pt text design
 SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (Light and Regular)
-# The Bold caption drawing already carries caption-weight hairlines and serifs; the full
-# share of Grade 100 on top of it closes counters and flattens contrast (o 1.7:1 at 6 pt).
-BOLD_SMALL_GRADE = 0.15
+# The Bold caption drawing already carries caption-weight hairlines and serifs; adding
+# Grade 100 on top closes counters, flattens contrast, and injects kinks from Grade 100.
+BOLD_SMALL_GRADE = 0.0
 
 
 def small_grade_at(wght: float) -> float:
@@ -888,7 +898,6 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
     def loc(m):
         return dict(zip(tags, m.axes))
 
-    raise_at = dict(OPSZ_RAISE)
     by_id = {m.id: m for m in font.masters}
     stats = {"masters": 0}
     wgroups = []
@@ -986,7 +995,7 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         room, moved = PairRoom(font), _changed(font, wid, twin.id)
         kstats = {"keys": 0, "exceptions": 0, "new pairs": 0}
         for mid in [C.id, wid]:
-            f = raise_at.get(loc(by_id[mid])["opsz"], 0.0)
+            f = opsz_raise_at(wght, loc(by_id[mid])["opsz"])
             if f:
                 kern = font.kerning.setdefault(mid, {})
                 room.open([(Shapes(font, wid, mid, twin.id), kern, f)], moved, copy.deepcopy(kern), kern, kstats)
@@ -998,7 +1007,7 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         if Gm50 is not None and G100 is not None:
             for base in (C, M20, D):
                 o = loc(base)["opsz"]
-                f = raise_at.get(o, 0.0)
+                f = opsz_raise_at(wght, o)
                 for gval, gname, gd in ((-50, "GM50", gm50_deltas), (100, "G100", g100_deltas)):
                     G = new_master(base, f"{base.id}-{gname}", f"{base.name} Grade {gval}",
                                    values([wght, o, gval], NORMAL))
@@ -1011,7 +1020,7 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         stats.setdefault("kerning", []).append(kstats)
         for mid in [C.id, wid] + grade_ids:
             m = by_id[mid]
-            f = raise_at.get(loc(m)["opsz"], 0.0)
+            f = opsz_raise_at(wght, loc(m)["opsz"])
             if not f:
                 continue
             m.xHeight = m.xHeight + round(f * FACTOR * W.xHeight)
