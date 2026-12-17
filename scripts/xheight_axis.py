@@ -735,14 +735,22 @@ OPSZ_RAISE = ((6, 0.50), (12, 0.0), (20, 0.0))   # share of the tall x-height at
 # The extra x-height reaches YTLC 525 at 6 pt and tapers to the drawn design at 12 pt.
 # YTLC 550 stays the tallest at every size; its axis adds the remaining height.
 LIGHT_GRADE = 0.25   # Light keeps its separate correction at the 12 pt text design
-SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (every weight)
+SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (Light and Regular)
+# The Bold caption drawing already carries caption-weight hairlines and serifs; the full
+# share of Grade 100 on top of it closes counters and flattens contrast (o 1.7:1 at 6 pt).
+BOLD_SMALL_GRADE = 0.15
+
+
+def small_grade_at(wght: float) -> float:
+    """Share of Grade 100 at GRAD 0 and 6 pt, tapering from Regular to Bold."""
+    return SMALL_GRADE + max(0.0, min(1.0, (wght - 400) / 300)) * (BOLD_SMALL_GRADE - SMALL_GRADE)
 
 
 def grade_at(wght: float, opsz: float) -> float:
     """Positive-grade share prior to blending the display's negative-grade endpoint."""
     text = LIGHT_GRADE if wght == 300 else 0.0
     if opsz <= 12:
-        return text + min(1, (12 - opsz) / 6) * (SMALL_GRADE - text)
+        return text + min(1, (12 - opsz) / 6) * (small_grade_at(wght) - text)
     # The old neutral mixed 70% negative grade with 30% corrected Light.
     # Half that correction survives alongside the ungraded display drawing.
     progress = min(1, (opsz - 12) / 60)
