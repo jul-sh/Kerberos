@@ -137,6 +137,27 @@ def finish(font: TTFont, style: Style) -> None:
         glyph = font["glyf"][name]
         if glyph.numberOfContours > 0:
             glyph.flags[0] |= 0x40
+    # rvrn runs before smcp/c2sc/aalt, so bracket-swapped glyphs (e.g. oslash/Oslash
+    # at wght >= 624) miss small-caps substitution unless mapped explicitly.
+    if style is Style.ROMAN and "GSUB" in font:
+        glyph_set = set(font.getGlyphOrder())
+        bracket_map = {name.split(".BRACKET.", 1)[0]: name
+                       for name in glyph_set if ".BRACKET." in name}
+        gsub = font["GSUB"].table
+        if bracket_map and gsub.FeatureList and gsub.LookupList:
+            lookups = set()
+            for record in gsub.FeatureList.FeatureRecord:
+                if record.FeatureTag in ("smcp", "c2sc", "aalt"):
+                    lookups.update(record.Feature.LookupListIndex)
+            for idx in lookups:
+                for subtable in gsub.LookupList.Lookup[idx].SubTable:
+                    mapping = getattr(subtable, "mapping", None)
+                    if mapping is None:
+                        continue
+                    for src_name, dst_name in list(mapping.items()):
+                        if src_name in bracket_map:
+                            mapping.setdefault(bracket_map[src_name],
+                                               bracket_map.get(dst_name, dst_name))
     font["gasp"] = newTable("gasp")
     font["gasp"].gaspRange = {65535: 15}
 
