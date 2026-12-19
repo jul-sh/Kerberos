@@ -772,6 +772,20 @@ def display_grade_at(opsz: float) -> float:
     return min(.35, max(0, (opsz - 12) / 60 * .35))
 
 
+def compound_grade_reach(wght: float, opsz: float, grade: float) -> float:
+    """Temper grade delta where optical size and grade already push hairlines the same way."""
+    if opsz <= 6 and grade > 0:
+        t = max(0.0, min(1.0, (wght - 400) / 300))
+        return 0.85 + t * (0.45 - 0.85)
+    if opsz >= 72 and grade < 0:
+        if wght <= 400:
+            t = max(0.0, min(1.0, (wght - 300) / 100))
+            return 0.62 + t * (0.66 - 0.62)
+        t = max(0.0, min(1.0, (wght - 400) / 300))
+        return 0.66 + t * (0.62 - 0.66)
+    return 1.0
+
+
 def _bracket(name):
     found = re.search(r"\[.*\]", name or "")
     return found.group(0) if found else None
@@ -1012,7 +1026,10 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
                     G = new_master(base, f"{base.id}-{gname}", f"{base.name} Grade {gval}",
                                    values([wght, o, gval], NORMAL))
                     G.xHeight = base.xHeight + round(f * FACTOR * W.xHeight)
-                    copy_layers(base.id, G.id, delta=f, grade_deltas=((gd, 1.0),))
+                    # Build Display GM50 at 1.0 first so the Display GRAD=0 blend below matches its
+                    # exact un-tempered midpoint, then pull Display GM50 itself back to compound_grade_reach.
+                    reach = 1.0 if (o >= 72 and gval < 0) else compound_grade_reach(wght, o, gval)
+                    copy_layers(base.id, G.id, delta=f, grade_deltas=((gd, reach),))
                     font.kerning[G.id] = copy.deepcopy(font.kerning.get(base.id, {}))
                     g_pairs.append((base.id, G.id))
                     if gval == -50:
@@ -1038,9 +1055,11 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         # differently from a fractional one. Mixing the actual endpoint preserves
         # the intended display-grade blend, including those guarded shapes.
         for base in (M20, D):
-            fraction = display_grade_at(loc(base)["opsz"])
+            o = loc(base)["opsz"]
+            fraction = display_grade_at(o)
             if base.id not in negative_masters:
                 continue
+            neg_reach = compound_grade_reach(wght, o, -50)
             for g in font.glyphs:
                 normal = _master_layers(g, base.id)
                 negative = _master_layers(g, negative_masters[base.id])
@@ -1052,6 +1071,19 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
                         # Keep the existing x-height delta at every grade.
                         if k in tall:
                             _mix(tall[k], change, fraction)
+                        if neg_reach < 1.0:
+                            # Pull Display GM50 back along its own delta vector after blending GRAD=0,
+                            # preserving EraseOpenCorners compatibility if a corner flips.
+                            if negative[k].paths:
+                                sig0 = _eoc_sig(negative[k])
+                                pts0 = [[n.position for n in p.nodes] for p in negative[k].paths]
+                                _mix(negative[k], change, neg_reach - 1.0)
+                                if _eoc_sig(negative[k]) != sig0:
+                                    for p, p0 in zip(negative[k].paths, pts0):
+                                        for n, pos0 in zip(p.nodes, p0):
+                                            n.position = pos0
+                            else:
+                                _mix(negative[k], change, neg_reach - 1.0)
         wgroups.append((wid, twin.id, C.id, M20.id, D.id, t20, dkern, g_pairs))
 
     # Open any pair across all masters whose post-grade clearance dips below the optical-size floor
