@@ -33,7 +33,9 @@ from fontTools.misc.fixedTools import floatToFixedToFloat
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.varLib.models import VariationModel, supportScalar
+import copy
 from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.tables._f_v_a_r import NamedInstance
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -124,14 +126,96 @@ def finish(font: TTFont, style: Style) -> None:
     buildStatTable(font, stat_axes(style))
     font["OS/2"].usWeightClass = 400
     font["head"].fontRevision = float(VERSION)
-    for name in ("f_f", "f_f_i", "f_f_l", "fl", "f_b", "f_h", "f_k", "f_t",
-                 "f_f_b", "f_f_h", "f_f_k", "f_f_t", "t_t", "fi", "f_j", "f_f_j"):
+    # Joined ligatures and barred letters keep overlapping strokes so they
+    # can interpolate without cutting the contours at their intersections.
+    overlapping = ("f_f", "f_f_i", "f_f_l", "fl", "f_b", "f_h", "f_k", "f_t",
+                   "f_f_b", "f_f_h", "f_f_k", "f_f_t", "t_t", "fi", "f_j", "f_f_j",
+                   "uni01E4", "uni01E5", "uni0472", "uni0473", "uni04E8", "uni04E9")
+    if style is Style.ROMAN:
+        overlapping += ("Eth", "Dcroat")
+    for name in overlapping:
         if name not in font["glyf"]:
             continue
         glyph = font["glyf"][name]
         if glyph.numberOfContours > 0:
-            # Overlap flag: the joined ligature contours overlap on purpose.
             glyph.flags[0] |= 0x40
+    # rvrn runs before smcp/c2sc/aalt, so bracket-swapped glyphs (e.g. oslash/Oslash
+    # at wght >= 624) miss small-caps substitution unless mapped explicitly.
+    if style is Style.ROMAN and "GSUB" in font:
+        glyph_set = set(font.getGlyphOrder())
+        bracket_map = {name.split(".BRACKET.", 1)[0]: name
+                       for name in glyph_set if ".BRACKET." in name}
+        gsub = font["GSUB"].table
+        if bracket_map and gsub.FeatureList and gsub.LookupList:
+            lookups = set()
+            for record in gsub.FeatureList.FeatureRecord:
+                if record.FeatureTag in ("smcp", "c2sc", "aalt"):
+                    lookups.update(record.Feature.LookupListIndex)
+            for idx in lookups:
+                for subtable in gsub.LookupList.Lookup[idx].SubTable:
+                    mapping = getattr(subtable, "mapping", None)
+                    if mapping is None:
+                        continue
+                    for src_name, dst_name in list(mapping.items()):
+                        if src_name in bracket_map:
+                            mapping.setdefault(bracket_map[src_name],
+                                               bracket_map.get(dst_name, dst_name))
+    if style is Style.ITALIC and "GSUB" in font:
+        # In Italic, bracket layers live on oslash.sc/oslashacute.sc rather than
+        # oslash/Oslash. Keep existing smcp/c2sc lookup indices in place (so they
+        # still execute before liga) and append a dedicated SingleSubst lookup for
+        # any rvrn bracket targets produced by smcp/c2sc.
+        gsub = font["GSUB"].table
+        fv = gsub.FeatureVariations
+        if fv and gsub.FeatureList and gsub.LookupList:
+            for fvr in fv.FeatureVariationRecord:
+                rvrn_map = {}
+                for sub_rec in fvr.FeatureTableSubstitution.SubstitutionRecord:
+                    if gsub.FeatureList.FeatureRecord[sub_rec.FeatureIndex].FeatureTag != "rvrn":
+                        continue
+                    for lidx in sub_rec.Feature.LookupListIndex:
+                        for st in gsub.LookupList.Lookup[lidx].SubTable:
+                            mp = getattr(st, "mapping", None)
+                            if mp:
+                                rvrn_map.update(mp)
+                if not rvrn_map:
+                    continue
+                existing = {sr.FeatureIndex for sr in fvr.FeatureTableSubstitution.SubstitutionRecord}
+                extra_by_map: dict[tuple[tuple[str, str], ...], int] = {}
+                for fidx, frec in enumerate(gsub.FeatureList.FeatureRecord):
+                    if frec.FeatureTag not in ("smcp", "c2sc") or fidx in existing:
+                        continue
+                    hits = {}
+                    for lidx in frec.Feature.LookupListIndex:
+                        lkp = gsub.LookupList.Lookup[lidx]
+                        for st in lkp.SubTable:
+                            if getattr(st, "LookupType", lkp.LookupType) != 1:
+                                continue
+                            for dst in (getattr(st, "mapping", None) or {}).values():
+                                if isinstance(dst, str) and dst in rvrn_map:
+                                    hits[dst] = rvrn_map[dst]
+                    if not hits:
+                        continue
+                    key = tuple(sorted(hits.items()))
+                    if key not in extra_by_map:
+                        sub = otTables.SingleSubst()
+                        sub.mapping = dict(hits)
+                        lkp = otTables.Lookup()
+                        lkp.LookupType = 1
+                        lkp.LookupFlag = 0
+                        lkp.SubTable = [sub]
+                        lkp.SubTableCount = 1
+                        extra_by_map[key] = len(gsub.LookupList.Lookup)
+                        gsub.LookupList.Lookup.append(lkp)
+                        gsub.LookupList.LookupCount = len(gsub.LookupList.Lookup)
+                    srec = otTables.FeatureTableSubstitutionRecord()
+                    srec.FeatureIndex = fidx
+                    srec.Feature = copy.deepcopy(frec.Feature)
+                    srec.Feature.LookupListIndex = list(frec.Feature.LookupListIndex) + [extra_by_map[key]]
+                    srec.Feature.LookupCount = len(srec.Feature.LookupListIndex)
+                    fvr.FeatureTableSubstitution.SubstitutionRecord.append(srec)
+                fvr.FeatureTableSubstitution.SubstitutionRecord.sort(key=lambda r: r.FeatureIndex)
+                fvr.FeatureTableSubstitution.SubstitutionCount = len(fvr.FeatureTableSubstitution.SubstitutionRecord)
     font["gasp"] = newTable("gasp")
     font["gasp"].gaspRange = {65535: 15}
 

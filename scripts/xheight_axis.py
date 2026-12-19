@@ -731,18 +731,36 @@ def balance_display_regular(font):
 # ----------------------------------------------------------------------------------------------
 # small optical sizes: modest compensation below 12 typographic points
 
-OPSZ_RAISE = ((6, 0.50), (12, 0.0), (20, 0.0))   # share of the tall x-height at YTLC 500
-# The extra x-height reaches YTLC 525 at 6 pt and tapers to the drawn design at 12 pt.
-# YTLC 550 stays the tallest at every size; its axis adds the remaining height.
+OPSZ_RAISE = ((6, 0.50), (12, 0.0), (20, 0.0))   # share of the tall x-height at YTLC 500 (Light and Regular)
+# The extra x-height reaches YTLC 525 at 6 pt (Light/Regular) and tapers toward Bold,
+# whose drawn x-height is already taller; 0.25 keeps Bold 6 pt flush with Regular 6 pt
+# instead of stretching above it. YTLC 550 stays the tallest at every size.
+BOLD_OPSZ_RAISE = 0.25
+
+
+def opsz_raise_at(wght: float, opsz: float) -> float:
+    """Share of the tall x-height at YTLC 500 for an optical-size master, tapering toward Bold at 6 pt."""
+    base = dict(OPSZ_RAISE).get(opsz, 0.0)
+    if opsz == 6 and base:
+        return base + max(0.0, min(1.0, (wght - 400) / 300)) * (BOLD_OPSZ_RAISE - base)
+    return base
 LIGHT_GRADE = 0.25   # Light keeps its separate correction at the 12 pt text design
-SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (every weight)
+SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (Light and Regular)
+# The Bold caption drawing already carries caption-weight hairlines and serifs; adding
+# Grade 100 on top closes counters, flattens contrast, and injects kinks from Grade 100.
+BOLD_SMALL_GRADE = 0.0
+
+
+def small_grade_at(wght: float) -> float:
+    """Share of Grade 100 at GRAD 0 and 6 pt, tapering from Regular to Bold."""
+    return SMALL_GRADE + max(0.0, min(1.0, (wght - 400) / 300)) * (BOLD_SMALL_GRADE - SMALL_GRADE)
 
 
 def grade_at(wght: float, opsz: float) -> float:
     """Positive-grade share prior to blending the display's negative-grade endpoint."""
     text = LIGHT_GRADE if wght == 300 else 0.0
     if opsz <= 12:
-        return text + min(1, (12 - opsz) / 6) * (SMALL_GRADE - text)
+        return text + min(1, (12 - opsz) / 6) * (small_grade_at(wght) - text)
     # The old neutral mixed 70% negative grade with 30% corrected Light.
     # Half that correction survives alongside the ungraded display drawing.
     progress = min(1, (opsz - 12) / 60)
@@ -880,7 +898,6 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
     def loc(m):
         return dict(zip(tags, m.axes))
 
-    raise_at = dict(OPSZ_RAISE)
     by_id = {m.id: m for m in font.masters}
     stats = {"masters": 0}
     wgroups = []
@@ -978,7 +995,7 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         room, moved = PairRoom(font), _changed(font, wid, twin.id)
         kstats = {"keys": 0, "exceptions": 0, "new pairs": 0}
         for mid in [C.id, wid]:
-            f = raise_at.get(loc(by_id[mid])["opsz"], 0.0)
+            f = opsz_raise_at(wght, loc(by_id[mid])["opsz"])
             if f:
                 kern = font.kerning.setdefault(mid, {})
                 room.open([(Shapes(font, wid, mid, twin.id), kern, f)], moved, copy.deepcopy(kern), kern, kstats)
@@ -990,7 +1007,7 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         if Gm50 is not None and G100 is not None:
             for base in (C, M20, D):
                 o = loc(base)["opsz"]
-                f = raise_at.get(o, 0.0)
+                f = opsz_raise_at(wght, o)
                 for gval, gname, gd in ((-50, "GM50", gm50_deltas), (100, "G100", g100_deltas)):
                     G = new_master(base, f"{base.id}-{gname}", f"{base.name} Grade {gval}",
                                    values([wght, o, gval], NORMAL))
@@ -1003,7 +1020,7 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         stats.setdefault("kerning", []).append(kstats)
         for mid in [C.id, wid] + grade_ids:
             m = by_id[mid]
-            f = raise_at.get(loc(m)["opsz"], 0.0)
+            f = opsz_raise_at(wght, loc(m)["opsz"])
             if not f:
                 continue
             m.xHeight = m.xHeight + round(f * FACTOR * W.xHeight)
@@ -1124,6 +1141,13 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
                     kern = eff(kdict, "T", right)
                     kdict.setdefault("@MMK_L_T", {})[right] = (
                         kern + 11 if location["wght"] == 400 else max(-34, kern))
+            # At public wght=400 (rebased from design weight 380, between 300 and
+            # 400), tall-x caption Tv dips just under the 15u floor after quadratic
+            # conversion of v's rounded entry hook.
+            if (location["opsz"] == 6 and location["wght"] == 400
+                    and len(m.axes) > len(tags) and m.axes[len(tags)] == TALL
+                    and location.get("GRAD", 0) == 0):
+                kdict.setdefault("@MMK_L_T", {})["v"] = eff(kdict, "T", "v") + 3
             if location["wght"] not in (300, 400):
                 continue
             pairs = []
@@ -1156,8 +1180,10 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         for m in font.masters:
             kdict = font.kerning[m.id]
             first_x = min(c.transform[4] for c in font.glyphs["quotedblright"].layers[m.id].components)
-            for char in CHECKED_LEFT:
-                left = room.cmap[char]
+            for char in CHECKED_LEFT + SCOPED:
+                left = room.cmap.get(char)
+                if left is None:
+                    continue
                 minimum = math.ceil(eff(kdict, left, "quoteright") - first_x)
                 if eff(kdict, left, "quotedblright") < minimum:
                     kdict.setdefault(left, {})["quotedblright"] = minimum
@@ -1201,6 +1227,10 @@ KERN_FLOOR = 20        # ... and never closer than this, whatever the drawn pair
 KERN_STEP = 4          # scanline spacing of the clearance measure, font units
 CHECKED_LEFT = "abcdefghijklmnopqrstuvwxyzß" "ABCDEFGHIJKLMNOPQRSTUVWXYZ" ".,;:‘’“”‚„'\"()?!-…·•*°"
 CHECKED_RIGHT = CHECKED_LEFT + "".join(chr(u) for u in range(0xE0, 0x180) if chr(u).islower() and u != 0x17F)
+# Letters checked against the same neighbours, but opened only by explicit glyph pairs of their
+# own: they share kerning classes with a checked letter (ǥ with g), and their needs must not
+# move the class values the checked letters use.
+SCOPED = "ǥ"
 JOINING = (".l", ".t", ".f")      # f forms that reach into the next letter on purpose
 
 
@@ -1348,8 +1378,36 @@ class PairRoom:
                 if moved is None or moved.get(L) or moved.get(R):
                     yield L, R
 
+    def scoped_pairs(self, moved: dict | None = None):
+        """pairs of a SCOPED letter with every checked neighbour (and itself), either side"""
+        lefts = [self.cmap.get(c) for c in CHECKED_LEFT + SCOPED]
+        rights = [self.cmap.get(c) for c in CHECKED_RIGHT + SCOPED]
+        seen = set()
+        for s in SCOPED:
+            S = self.cmap.get(s)
+            if S is None:
+                continue
+            candidates = [(S, R) for R in rights if R is not None]
+            candidates += [(L, S) for L in lefts if L is not None
+                           and not (L.startswith("f") and L.endswith(JOINING)) and L != "Q"]
+            for L, R in candidates:
+                if (L, R) in seen:
+                    continue
+                seen.add((L, R))
+                if moved is None or moved.get(L) or moved.get(R):
+                    yield L, R
+
     def ensure_floor(self, shapes: Shapes, kern: dict, floor: float):
-        """Ensure every non-joining pair in CHECKED_LEFT x CHECKED_RIGHT has gap >= floor in `kern`."""
+        """Ensure every non-joining pair in CHECKED_LEFT x CHECKED_RIGHT has gap >= floor in `kern`;
+        pairs of the SCOPED letters by explicit glyph pairs only, after the class solver."""
+        self._ensure_floor_checked(shapes, kern, floor)
+        for L, R in self.scoped_pairs(None):
+            k = self.lookup(kern, L, R)[0]
+            g = shapes.gap(L, R, k, 0.0)
+            if g < floor:
+                kern.setdefault(L, {})[R] = k + math.ceil(floor - g)
+
+    def _ensure_floor_checked(self, shapes: Shapes, kern: dict, floor: float):
         crowded = {}
         for L, R in self.pairs(None):
             k, key = self.lookup(kern, L, R)
@@ -1434,6 +1492,18 @@ class PairRoom:
                 most = max(n for (L, R2), n in pairs.items() if R2 == R)
                 if most > base + 1 and R != b:
                     kern_out.setdefault(a, {})[R] = value + math.ceil(most)
+                    stats["exceptions"] += 1
+        # SCOPED letters: their own glyph pairs, never the shared classes
+        for L, R in self.scoped_pairs(moved):
+            n = 0.0
+            for shapes, kern, share in geometries:
+                k = self.lookup(kern, L, R)[0]
+                target = max(KERN_FLOOR, min(KERN_ROOM, shapes.gap(L, R, k, 0.0)))
+                n = max(n, target - shapes.gap(L, R, k, share))
+            if n > 0.5:
+                want = self.lookup(kern_ref, L, R)[0] + math.ceil(n)
+                if want > self.lookup(kern_out, L, R)[0]:
+                    kern_out.setdefault(L, {})[R] = want
                     stats["exceptions"] += 1
 
 
