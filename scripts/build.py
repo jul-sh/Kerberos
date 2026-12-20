@@ -43,7 +43,7 @@ from xheight_axis import add_xheight_axis
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILY = "Kerberos"
-VERSION = "1.603"  # font version X.YYY; released as 1.6.3
+VERSION = "1.604"  # font version X.YYY; released as 1.6.4
 WEIGHTS = {300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
 STATICS = (300, 400, 700)
 AXES = "GRAD,YTLC,opsz,wght"     # file-name order: Google Fonts sorts axis tags
@@ -125,7 +125,11 @@ def finish(font: TTFont, style: Style) -> None:
         fvar.instances.append(instance)
     buildStatTable(font, stat_axes(style))
     font["OS/2"].usWeightClass = 400
+    font["OS/2"].fsSelection |= 1 << 8  # WWS-conformant (weight and italic only)
     font["head"].fontRevision = float(VERSION)
+    meta = newTable("meta")
+    meta.data = {"dlng": "Cyrl,Grek,Latn", "slng": "Cyrl,Grek,Latn"}
+    font["meta"] = meta
     # Joined ligatures and barred letters keep overlapping strokes so they
     # can interpolate without cutting the contours at their intersections.
     overlapping = ("f_f", "f_f_i", "f_f_l", "fl", "f_b", "f_h", "f_k", "f_t",
@@ -340,6 +344,7 @@ def write_fonts(font: TTFont, style: Style) -> str:
         label = style_name(style, weight).replace(" ", "")
         static["name"].setName(f"{FAMILY}-{label}", 6, 3, 1, 0x409)
         static["name"].setName(f"{VERSION};NONE;{FAMILY}-{label}", 3, 3, 1, 0x409)
+        static["OS/2"].fsSelection |= 1 << 8
         target = ROOT / "fonts/static" / f"{FAMILY}-{style_name(style, weight).replace(' ', '')}.ttf"
         target.parent.mkdir(parents=True, exist_ok=True)
         static.save(target)
