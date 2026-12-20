@@ -262,7 +262,7 @@ for (const feature of FEATURES) {
     case "parts": {
       const targets = feature.sample.parts.map((part) => {
         if (typeof part === "string") {
-          sample.append(part);
+          sample.append(document.createTextNode(part));
           return null;
         }
         const span = el("span", { text: part.text });
