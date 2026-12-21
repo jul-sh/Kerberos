@@ -43,7 +43,8 @@ from xheight_axis import add_xheight_axis
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILY = "Kerberos"
-VERSION = "1.604"  # font version X.YYY; released as 1.6.4
+VENDOR_ID = "PLTO"
+VERSION = "1.605"  # font version X.YYY; released as 1.6.5
 WEIGHTS = {300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
 STATICS = (300, 400, 700)
 AXES = "GRAD,YTLC,opsz,wght"     # file-name order: Google Fonts sorts axis tags
@@ -106,7 +107,7 @@ def finish(font: TTFont, style: Style) -> None:
     for name_id in (1, 2, 3, 4, 5, 6, 16, 17, 25):
         names.removeNames(nameID=name_id)
     for name_id, value in {
-        1: FAMILY, 2: sub, 3: f"{VERSION};NONE;{FAMILY}-{sub}", 4: f"{FAMILY} {sub}",
+        1: FAMILY, 2: sub, 3: f"{VERSION};{VENDOR_ID};{FAMILY}-{sub}", 4: f"{FAMILY} {sub}",
         5: f"Version {VERSION}", 6: f"{FAMILY}-{sub}",
         25: FAMILY + ("Italic" if style is Style.ITALIC else "Roman"),
     }.items():
@@ -343,7 +344,7 @@ def write_fonts(font: TTFont, style: Style) -> str:
                                          updateFontNames=True)
         label = style_name(style, weight).replace(" ", "")
         static["name"].setName(f"{FAMILY}-{label}", 6, 3, 1, 0x409)
-        static["name"].setName(f"{VERSION};NONE;{FAMILY}-{label}", 3, 3, 1, 0x409)
+        static["name"].setName(f"{VERSION};{VENDOR_ID};{FAMILY}-{label}", 3, 3, 1, 0x409)
         static["OS/2"].fsSelection |= 1 << 8
         target = ROOT / "fonts/static" / f"{FAMILY}-{style_name(style, weight).replace(' ', '')}.ttf"
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -238,7 +238,7 @@ def style_check(font: TTFont, italic: bool) -> dict:
 def metrics_check(font: TTFont) -> dict:
     os2 = font["OS/2"]
     post = font["post"]
-    require(os2.achVendID == "NONE", f"Unexpected vendor identity: {os2.achVendID!r}")
+    require(os2.achVendID == "PLTO", f"Unexpected vendor identity: {os2.achVendID!r}")
     require(post.underlinePosition < 0,
             f"Underline must sit below the baseline: {post.underlinePosition}")
     require(post.underlineThickness > 0,
