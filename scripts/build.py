@@ -44,7 +44,7 @@ from xheight_axis import add_xheight_axis
 ROOT = Path(__file__).resolve().parents[1]
 FAMILY = "Kerberos"
 VENDOR_ID = "PLTO"
-VERSION = "1.605"  # font version X.YYY; released as 1.6.5
+VERSION = "1.606"  # font version X.YYY; released as 1.6.6
 WEIGHTS = {300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
 STATICS = (300, 400, 700)
 AXES = "GRAD,YTLC,opsz,wght"     # file-name order: Google Fonts sorts axis tags

@@ -744,15 +744,21 @@ def opsz_raise_at(wght: float, opsz: float) -> float:
     if opsz == 6 and base:
         return base + max(0.0, min(1.0, (wght - 400) / 300)) * (BOLD_OPSZ_RAISE - base)
     return base
-LIGHT_GRADE = 0.25   # Light keeps its separate correction at the 12 pt text design
-SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (Light and Regular)
+# The redrawn Light and Light Caption masters already carry their intended text and
+# caption hairline/serif weights; adding Grade 100 on top would flatten their contrast.
+LIGHT_GRADE = 0.0
+LIGHT_SMALL_GRADE = 0.0
+SMALL_GRADE = 0.50   # share of Grade 100 reached at GRAD 0 at 6 pt (Regular)
 # The Bold caption drawing already carries caption-weight hairlines and serifs; adding
 # Grade 100 on top closes counters, flattens contrast, and injects kinks from Grade 100.
 BOLD_SMALL_GRADE = 0.0
 
 
 def small_grade_at(wght: float) -> float:
-    """Share of Grade 100 at GRAD 0 and 6 pt, tapering from Regular to Bold."""
+    """Share of Grade 100 at GRAD 0 and 6 pt, tapering from Regular toward Light and Bold."""
+    if wght < 400:
+        t = max(0.0, min(1.0, (wght - 300) / 100))
+        return LIGHT_SMALL_GRADE + t * (SMALL_GRADE - LIGHT_SMALL_GRADE)
     return SMALL_GRADE + max(0.0, min(1.0, (wght - 400) / 300)) * (BOLD_SMALL_GRADE - SMALL_GRADE)
 
 
@@ -1144,11 +1150,17 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
         if not m.italicAngle and loc(m)["opsz"] == 6:
             # The rounded T crown and the rising tips of v, w and y come closest
             # between x-height masters. Carry the clearance into accented pairs.
-            extra = {300: 38, 400: 27, 700: 20}[loc(m)["wght"]]
+            is_tall = len(m.axes) > len(tags) and m.axes[len(tags)] == TALL
+            extra = {300: 38 if is_tall else 76, 400: 27, 700: 20}[loc(m)["wght"]]
             row = kdict["@MMK_L_T"]
             for right in row:
                 if right == "@MMK_R_v" or rgroup.get(right) == "v":
                     row[right] += extra
+                elif (loc(m)["wght"] == 300 and not is_tall
+                      and (right == "@MMK_R_x" or rgroup.get(right) == "x")):
+                    # Light Caption x sits just below the T beak while Caption x overlaps it;
+                    # keep public wght=400 (design 380) and intermediate YTLC above the floor.
+                    row[right] += 45
     # These italic pairs need extra clearance between optical-size and weight masters.
     if any(m.italicAngle for m in font.masters):
         for m in font.masters:
@@ -1194,11 +1206,17 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
                 if location["opsz"] == 12:
                     pairs += [("V", "odieresis", 4), ("V", "emacron", 4), ("Y", "otilde", 4)]
                 if location["wght"] == 300:
+                    is_tall = len(m.axes) > len(tags) and m.axes[len(tags)] == TALL
+                    if location["opsz"] == 12 and not is_tall:
+                        # Between 6 and 12 pt the apostrophe tail drops past u's top serif.
+                        kdict.setdefault("@MMK_L_u", {})["quoteright"] = (
+                            eff(kdict, "u", "quoteright") + 22
+                        )
                     pairs += [("S", "quoteright", 5), ("X", "odieresis", 20),
                               ("X", "imacron", 38), ("Y", "edieresis", 22),
                               ("Y", "idieresis", 36), ("Y", "ydieresis", 22),
                               ("Y", "emacron", 40), ("Y", "imacron", 41),
-                              ("f", "omacron", 29)]
+                              ("f", "omacron", 29), ("parenleft", "igrave", 15)]
                 else:
                     pairs += [("S", "quoteright", 3), ("X", "odieresis", 4),
                               ("X", "imacron", 5), ("Y", "edieresis", 6),
@@ -1219,12 +1237,65 @@ def small_sizes(font, twins: dict, family: dict, tags: list, values) -> dict:
                 minimum = math.ceil(eff(kdict, left, "quoteright") - first_x)
                 if eff(kdict, left, "quotedblright") < minimum:
                     kdict.setdefault(left, {})["quotedblright"] = minimum
-    all_kern_keys = {(a, b) for kdict in font.kerning.values() for a, row in kdict.items() for b in row}
+    # The redrawn Light f hook and j/je-cy descender match Regular's overhang, so open
+    # Light-only explicit pairs for superscripts, Cyrillic descender caps, and accented
+    # Greek iota that sit outside CHECKED_LEFT x CHECKED_RIGHT.
+    extra_light_pairs = (
+        [(left, room.cmap.get(c)) for left in ("f", "f_f") for c in "⁰¹²³⁴⁵⁶⁷⁸⁹ªº"]
+        + [(room.cmap.get(a), room.cmap.get(b)) for a in "ДЦЩҢ" for b in "јЈ"]
+        + [(room.cmap.get(a), room.cmap.get("ΐ")) for a in "ΥΓ"]
+    )
+    extra_light_pairs = [(a, b) for a, b in extra_light_pairs if a and b and font.glyphs[a]]
     for m in font.masters:
+        location = loc(m)
+        if location["wght"] != 300 or location.get("GRAD", 0) != 0:
+            continue
+        floor = 13 if location["opsz"] >= 72 else 20
+        shapes = Shapes(font, m.id, m.id, m.id)
         kdict = font.kerning.setdefault(m.id, {})
-        for a, b in all_kern_keys:
+        for left, right in extra_light_pairs:
+            k = eff(kdict, left, right)
+            g = shapes.gap(left, right, k, 0.0)
+            if g < floor:
+                kdict.setdefault(left, {})[right] = k + math.ceil(floor - g)
+
+    # Snapshot each base master's kerning before backfilling missing keys so newly
+    # inserted glyph-to-class pairs never shadow existing class-to-glyph exceptions
+    # and never depend on set iteration order. Where a backfilled (L, @MMK_R_gr)
+    # would override a master's (@MMK_L_gl, R), materialize (L, R) explicitly.
+    grade_ids = {gmid for *_, g_pairs in wgroups for _, gmid in g_pairs}
+    base_masters = [m for m in font.masters if m.id not in grade_ids]
+    orig_kern = {
+        m.id: {a: dict(row) for a, row in font.kerning.get(m.id, {}).items()}
+        for m in base_masters
+    }
+    all_kern_keys = {(a, b) for kdict in orig_kern.values() for a, row in kdict.items() for b in row}
+    glyph_to_class = [
+        (a, b[7:]) for a, b in all_kern_keys if not a.startswith("@") and b.startswith("@MMK_R_")
+    ]
+    class_to_glyph: dict[tuple[str, str], list[str]] = {}
+    for a, b in all_kern_keys:
+        if a.startswith("@MMK_L_") and not b.startswith("@"):
+            gr = rgroup.get(b)
+            if gr:
+                class_to_glyph.setdefault((a[7:], gr), []).append(b)
+    for left, gr in glyph_to_class:
+        gl = lgroup.get(left)
+        if not gl:
+            continue
+        rk = f"@MMK_R_{gr}"
+        for right in class_to_glyph.get((gl, gr), ()):
+            if (left, right) in all_kern_keys:
+                continue
+            if any(eff(ok, left, right) != eff(ok, left, rk) for ok in orig_kern.values()):
+                all_kern_keys.add((left, right))
+    ordered_keys = sorted(all_kern_keys)
+    for m in base_masters:
+        ok = orig_kern[m.id]
+        kdict = font.kerning.setdefault(m.id, {})
+        for a, b in ordered_keys:
             if b not in kdict.get(a, {}):
-                kdict.setdefault(a, {})[b] = eff(kdict, a, b)
+                kdict.setdefault(a, {})[b] = eff(ok, a, b)
     for _, _, _, _, _, _, _, g_pairs in wgroups:
         for base_id, gmid in g_pairs:
             font.kerning[gmid] = copy.deepcopy(font.kerning.get(base_id, {}))
